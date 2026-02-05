@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_htmx.html" as htmx %}
+{% block head %}
+    {{ htmx::head() }}
+{% endblock head %}
+
+{% block body_attributes %}
+    {{ htmx::body_attributes() }}
+{% endblock body_attributes %}
+{% block content %}
+    <p>hi</p>
+
+
+    <div hx-get="https://critter.cafe/api/v1/accounts/116003962828442505/" hx-trigger="load" hx-swap="json">
+        <h3 json-text="fields[0].name"></h3>
+        <p json-text="fields[0].value"></p>
+    </div>
+    <hr>
+{% endblock content %}

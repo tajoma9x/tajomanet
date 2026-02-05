@@ -1,0 +1,8 @@
+{% macro head() %}
+<meta name="htmx-config" content='{"selfRequestsOnly":false}'>
+<script src="{{ get_url(path="/htmx.min.js", cachebust=true) }}"></script>
+<script src="{{ get_url(path="/htmx-json.min.js", cachebust=true) }}"></script>
+{% endmacro %}
+{% macro body_attributes() %}
+hx-ext="json-swap"
+{% endmacro %}
